@@ -14,7 +14,8 @@ fn it_names_each_requirement_once_cites_it_and_judges_nothing() {
 
 #[test]
 fn it_probes_the_four_exposures_and_the_wire_each_cited_by_its_section() {
-    let probed = Composed::of(LOCATIONS).probed_with(Box::new(InvestigatoryPowersAct));
+    let composed = Composed::of(LOCATIONS);
+    let probed = composed.probed_with(&InvestigatoryPowersAct);
     assert!(probed.title().contains("2024"), "{}", probed.title());
     assert!(probed.rows().all(|row| row.citation.starts_with("Section")));
     let keys = probed.requirement("Who holds the keys").expect("asked");

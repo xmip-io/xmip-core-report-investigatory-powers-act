@@ -33,6 +33,7 @@ use report::{Regulation, Requirement};
 use report_exposure::{Exposure, Reach};
 
 /// The Investigatory Powers Act.
+#[derive(Clone, Copy, Debug)]
 pub struct InvestigatoryPowersAct;
 
 const REQUIREMENTS: &[&dyn Requirement] = &[
